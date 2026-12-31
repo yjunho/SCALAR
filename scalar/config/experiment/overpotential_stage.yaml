@@ -1,0 +1,17 @@
+# @package _global_
+# Overpotential stage of a reaction-tuned model, which follows the stability stage.
+name: overpotential_stage/${reaction}
+
+# Reaction, one of her, orr2e, oer and orr4e.
+reaction: ???
+
+init_from: stability_stage_${reaction}
+num_loops: 2000
+
+weights:
+  overpotential: 2.5
+  bulk_stability: 1.5
+  surface_stability: 1.0
+  composition_diversity: 1.0
+  creativity: 0.5
+reference_set: null

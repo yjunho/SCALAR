@@ -1,0 +1,11 @@
+# @package _global_
+# Comparison with the training set as reference set of the stability stage.
+defaults:
+  - /experiment/stability_stage
+  - _self_
+
+name: ablation/training_set_reference/${reaction}
+
+# The overpotential stage follows with experiment=overpotential_stage and the folder of
+# this run as init_from.
+reference_set: train

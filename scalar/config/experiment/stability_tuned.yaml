@@ -1,0 +1,14 @@
+# @package _global_
+# Stability-tuned SCALAR. It starts from the base model.
+name: stability_tuned
+
+init_from: base
+num_loops: 2000
+
+weights:
+  creativity: 0.5
+  bulk_stability: 2.0
+  surface_stability: 1.0
+  composition_diversity: 1.0
+  structure_diversity: 0.1
+reference_set: train

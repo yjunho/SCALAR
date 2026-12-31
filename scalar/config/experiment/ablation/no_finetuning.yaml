@@ -1,0 +1,11 @@
+# @package _global_
+# Comparison without fine-tuning.
+defaults:
+  - /experiment/stability_stage
+  - _self_
+
+name: ablation/no_finetuning/${reaction}
+
+# The overpotential stage follows with experiment=overpotential_stage and the folder of
+# this run as init_from.
+init_from: base

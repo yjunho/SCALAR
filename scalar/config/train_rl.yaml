@@ -1,0 +1,80 @@
+# Tune the diffusion model by reinforcement learning.
+defaults:
+  - logger: csv
+  - _self_
+  - experiment: stability_tuned
+  # Messages of other packages are not shown.
+  - override hydra/hydra_logging: none
+  - override hydra/job_logging: none
+
+seed: 0
+# Folder of the run. If it holds an interrupted run, the training continues there.
+output: runs/${name}/${now:%Y-%m-%d_%H-%M-%S}
+
+# Name or folder of the diffusion model to start from.
+init_from: ???
+# Name or folder of the model that the trained one has to stay close to.
+anchor: ${init_from}
+
+# Number of loops, and number of groups of slab units that are generated in each loop
+# before the model is updated.
+num_loops: ???
+num_groups: 16
+# Interval in loops at which a checkpoint and a copy of the model are saved.
+save_every: 50
+
+grpo:
+  # Slab units in a group. They have the same number of atoms, and their rewards are
+  # compared with each other.
+  group_size: 64
+  # Steps in which a slab unit is generated.
+  num_steps: 50
+  # Updates per loop.
+  num_minibatches: 2
+  learning_rate: 1.0e-5
+  # Largest relative change in the probability of a step that the loss still rewards.
+  clip_range: 1.0e-3
+  # Weight of the divergence from the anchor.
+  kl_weight: 0.04
+
+# Weights of the reward terms: creativity, bulk_stability, surface_stability,
+# composition_diversity, structure_diversity, overpotential and relaxed_overpotential.
+weights: ???
+# Diversity reference set: "train" for the training set, or the name of a reaction for
+# its fine-tuning set, of which 50,000 slab units are used at most. Without one, the
+# diversity terms only penalize similarity among the generated slab units.
+reference_set: null
+# Reaction of the overpotential terms, one of her, orr2e, oer and orr4e.
+reaction: null
+# Initial configurations of relaxed_overpotential, at high-symmetry sites and at random
+# positions.
+configurations:
+  H: [5, 0]
+  O: [8, 0]
+  OH: [5, 0]
+  OOH: [15, 0]
+
+# Names or folders of the surrogates.
+surrogate_gamma_ref: surrogate_gamma_ref
+surrogate_gmae: surrogate_gmae
+# Name or file of the interatomic potential.
+sevennet: 7net-omni
+# Tables of the slab units, of the phases in the convex hull and of the known bulk
+# crystals. By default those in ~/.cache/scalar/data are used. The last two are
+# downloaded if necessary.
+data: null
+phases: null
+known_bulks: null
+
+# Indices of the GPUs for SevenNet. By default all are used. The model itself is trained
+# on the first one.
+gpus: null
+# Number of adsorption searches that share a GPU, or that run at once without a GPU. By
+# default there is one for each 4 GB of memory.
+workers_per_gpu: null
+# Number of processes for the analysis of crystal structures.
+workers: 16
+
+hydra:
+  run:
+    dir: ${output}

@@ -1,0 +1,56 @@
+# @package _global_
+# Base SCALAR, trained on the whole dataset.
+name: base
+
+vae: vae
+
+model:
+  width: 768
+  num_heads: 12
+  num_layers: 12
+  embedding_dim: 128
+  drop_channel: 0.15
+  drop_all: 0.10
+  shift_probability: 1.0
+  # Standard deviation of the latent vectors and statistics of the labels in the
+  # training set. Null computes them, as needed for another autoencoder or dataset.
+  latent_std: 0.9545963406562805
+  target_statistics:
+    beah:
+      mean: [0.0488361120223999]
+      std: [0.029094841331243515]
+    seah:
+      mean: [0.1231004074215889]
+      std: [0.2513132393360138]
+    # Adsorption energies of H, O, OH and OOH.
+    gmae:
+      mean:
+        - -0.5458188652992249
+        - -0.9428046941757202
+        - -1.3514435291290283
+        - 2.3311877250671387
+      std:
+        - 0.5240594744682312
+        - 1.5170013904571533
+        - 0.9728322625160217
+        - 0.6931243538856506
+
+optimizer:
+  lr: 1.0e-4
+  betas: [0.9, 0.95]
+  weight_decay: 0.0
+  warmup_steps: 2000
+  # Fraction of the training in which the learning rate falls along a cosine.
+  decay_fraction: 0.4
+  min_lr: 1.0e-6
+
+ema_decay: 0.9999
+
+data:
+  # Slab units on each GPU.
+  batch_size: 1024
+
+trainer:
+  devices: 4
+  max_epochs: 1000
+  gradient_clip_val: 1.0

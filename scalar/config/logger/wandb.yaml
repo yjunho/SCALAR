@@ -1,0 +1,5 @@
+# Send the training curves to Weights & Biases. This needs `pip install wandb`.
+_target_: lightning.pytorch.loggers.WandbLogger
+save_dir: ${hydra:runtime.output_dir}
+project: scalar
+name: ${name}

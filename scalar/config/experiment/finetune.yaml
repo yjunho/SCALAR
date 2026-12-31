@@ -1,0 +1,35 @@
+# @package _global_
+# Fine-tuning of the base model for a reaction, the first step to a reaction-tuned one.
+name: finetuned/${reaction}
+
+# Reaction, one of her, orr2e, oer and orr4e.
+reaction: ???
+
+init_from: base
+keep: last
+
+optimizer:
+  lr: 1.0e-5
+  betas: [0.9, 0.95]
+  weight_decay: 0.0
+  warmup_steps: 50
+  # The learning rate stays the same after the warmup because min_lr equals lr.
+  decay_fraction: 0.3
+  min_lr: 1.0e-5
+
+ema_decay: 0.999
+
+data:
+  # Each epoch holds the whole fine-tuning set and as many slab units drawn anew from
+  # the training set.
+  finetuning_set: ${reaction}
+  batch_size: 1024
+  num_workers: 4
+
+trainer:
+  devices: 1
+  max_epochs: 400
+  gradient_clip_val: 1.0
+  accumulate_grad_batches: 4
+  reload_dataloaders_every_n_epochs: 1
+  limit_val_batches: 8

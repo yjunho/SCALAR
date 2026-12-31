@@ -1,0 +1,13 @@
+# @package _global_
+# Stability stage of a reaction-tuned model, which starts from the fine-tuned model.
+defaults:
+  - stability_tuned
+  - _self_
+
+name: stability_stage/${reaction}
+
+# Reaction, one of her, orr2e, oer and orr4e.
+reaction: ???
+
+init_from: finetuned_${reaction}
+reference_set: ${reaction}

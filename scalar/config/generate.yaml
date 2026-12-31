@@ -1,0 +1,48 @@
+# Generate slab units with a trained diffusion model.
+defaults:
+  - _self_
+  # Messages of other packages are not shown.
+  - override hydra/hydra_logging: none
+  - override hydra/job_logging: none
+
+# Name or folder of the model.
+model: ???
+n_samples: 1000
+# Folder for structures.extxyz.
+output: generated/${now:%Y-%m-%d_%H-%M-%S}
+
+# Requested properties. Without any, the surfaces are generated unconditionally.
+target:
+  # All elements of the slab unit, such as [Pt, Co].
+  elements: null
+  space_group: null
+  # Energy of the parent bulk above the convex hull in eV/atom.
+  beah: null
+  # Energy of the surface above the hull in J/m^2.
+  seah: null
+  # Global-minimum adsorption energies in eV.
+  H: null
+  O: null
+  OH: null
+  OOH: null
+# Strength of the guidance toward the targets.
+guidance_scale: 2.0
+
+# Number of atoms in every slab unit. By default it follows the training set.
+num_atoms: null
+# Number of denoising steps, such as 50, 100, 250, 500 or 1000, and the amount of new
+# noise in each from 0 to 1.
+num_steps: 250
+stochasticity: 1.0
+# Slab units that are generated at once. The same seed gives the same surfaces only with
+# the same batch size.
+batch_size: 1024
+seed: 0
+
+hydra:
+  run:
+    dir: ${output}
+  # With --multirun, each run gets its own folder in the output folder.
+  sweep:
+    dir: ${output}
+    subdir: ${hydra.job.num}

@@ -1,0 +1,13 @@
+# output of the commands
+/evaluated/
+/generated/
+/results/
+/runs/
+
+# Python
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/

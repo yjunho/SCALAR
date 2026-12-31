@@ -1,0 +1,20 @@
+# @package _global_
+# Last loops of the overpotential stage, with adsorption energies from relaxations.
+name: overpotential_stage_relaxed/${reaction}
+
+# Reaction. The paper used this experiment for oer and orr4e.
+reaction: ???
+
+init_from: overpotential_stage_${reaction}
+anchor: stability_stage_${reaction}
+num_loops: 200
+num_groups: 4
+save_every: 10
+
+weights:
+  relaxed_overpotential: 2.5
+  bulk_stability: 1.5
+  surface_stability: 1.0
+  composition_diversity: 1.0
+  creativity: 0.5
+reference_set: null

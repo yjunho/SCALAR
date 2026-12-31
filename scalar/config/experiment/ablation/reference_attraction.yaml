@@ -1,0 +1,9 @@
+# @package _global_
+# Comparison with the fine-tuning set as reference set of the overpotential stage.
+defaults:
+  - /experiment/overpotential_stage
+  - _self_
+
+name: ablation/reference_attraction/${reaction}
+
+reference_set: ${reaction}

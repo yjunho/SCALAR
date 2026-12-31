@@ -1,0 +1,11 @@
+# @package _global_
+# Comparison without a separate stability stage.
+defaults:
+  - /experiment/overpotential_stage
+  - _self_
+
+name: ablation/single_stage/${reaction}
+
+init_from: finetuned_${reaction}
+# As many loops as both stages have together.
+num_loops: 4000

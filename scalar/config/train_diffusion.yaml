@@ -1,0 +1,29 @@
+# Train the diffusion model in the latent space of the autoencoder.
+defaults:
+  - logger: csv
+  - _self_
+  - experiment: base
+  # Messages of other packages are not shown.
+  - override hydra/hydra_logging: none
+  - override hydra/job_logging: none
+
+seed: 0
+# Folder of the run. If it holds an interrupted run, the training continues there.
+output: runs/${name}/${now:%Y-%m-%d_%H-%M-%S}
+# Weights that become the trained model: "best" (lowest validation loss) or "last".
+keep: best
+# Name or folder of a diffusion model to start from. Without one, a new model
+# is created from the settings under "vae" and "model".
+init_from: null
+# Decay of the moving average of the weights, which becomes the trained model.
+ema_decay: null
+
+data:
+  # Table of slab units. By default ~/.cache/scalar/data/slab_units.parquet is used.
+  path: null
+  num_workers: 8
+  pin_memory: true
+
+hydra:
+  run:
+    dir: ${output}

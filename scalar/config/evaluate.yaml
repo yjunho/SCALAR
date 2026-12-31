@@ -1,0 +1,48 @@
+# Evaluate the stability, uniqueness, novelty and activity of slab units.
+defaults:
+  - _self_
+  # Messages of other packages are not shown.
+  - override hydra/hydra_logging: none
+  - override hydra/job_logging: none
+
+# File with the slab units, such as the structures.extxyz of scalar-generate.
+input: ???
+# Folder for the results. A command with the folder of an unfinished evaluation
+# continues it.
+output: evaluated/${now:%Y-%m-%d_%H-%M-%S}
+
+# Adsorbates whose adsorption energies are calculated, from H, O, OH and OOH. The
+# overpotential of the HER needs H, that of the 2e-ORR OOH, and those of the OER and the
+# 4e-ORR O, OH and OOH.
+adsorbates: []
+# Initial configurations at high-symmetry sites and at random positions.
+configurations:
+  H: [5, 5]
+  O: [8, 8]
+  OH: [5, 5]
+  OOH: [15, 15]
+seed: 0
+
+# Name or file of the interatomic potential.
+sevennet: 7net-omni
+# Tables of the phases in the convex hull and of the known bulk crystals. By default the
+# published ones are downloaded. Of the published bulk crystals, those with surfaces in
+# the dataset count as known.
+phases: null
+known_bulks: null
+
+# Indices of the GPUs. By default all are used.
+gpus: null
+# Number of adsorption searches that share a GPU, or that run at once without a GPU. By
+# default there is one for each 4 GB of memory.
+workers_per_gpu: null
+# Number of processes for the analysis of crystal structures.
+workers: 16
+
+hydra:
+  run:
+    dir: ${output}
+  # With --multirun, each run gets its own folder in the output folder.
+  sweep:
+    dir: ${output}
+    subdir: ${hydra.job.num}
